@@ -4,11 +4,14 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(root, 'src');
 fs.mkdirSync(path.join(SRC, 'assets/icons'), { recursive: true });
+// the Afrikaans share image takes its words from the same translations file as the site
+const AF = new Map((await import(pathToFileURL(path.join(root, 'i18n/af.mjs')).href)).strings);
+const af = s => { if (!AF.has(s)) throw new Error('Missing Afrikaans for: ' + s); return AF.get(s); };
 
 // ---- logo mark (seedling + a drifting dandelion seed) ----
 const MARK = `
@@ -21,7 +24,11 @@ const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 36 36">${M
 fs.writeFileSync(path.join(SRC, 'favicon.svg'), favicon);
 
 // ---- share image: the grown tree with seeds in the air (rendered from the built site) ----
-const ogHtml = treePng => `<!doctype html><html><head><meta charset="utf-8">
+const OG_TEXT = {
+  en: { name: 'Occupational Therapy', title: 'Grow, then <em>fly.</em>', sub: 'Occupational Therapy for children &amp; adults<br>across the Waterberg District, Limpopo' },
+  af: { name: af('Occupational Therapy'), title: af('Grow, then <em>fly.</em>'), sub: 'Arbeidsterapie vir kinders &amp; volwassenes<br>regoor die Waterberg-distrik, Limpopo' },
+};
+const ogHtml = (treePng, t) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Fraunces;src:url(${fontUrl('fraunces-latin')}) format('woff2');font-weight:300 500}
 @font-face{font-family:Fraunces;font-style:italic;src:url(${fontUrl('fraunces-italic-latin')}) format('woff2');font-weight:400}
@@ -40,16 +47,16 @@ p{margin-top:28px;font-size:25px;color:#5E554A;line-height:1.4}
 .band{position:absolute;left:0;right:0;bottom:0;height:18px;background:#2F4A3A}
 </style></head><body>
 <div class="copy">
-  <div class="mark"><svg viewBox="0 0 40 40">${MARK}</svg><div><b>Robin Hobbs</b><small>Occupational Therapy</small></div></div>
-  <h1>Grow, then <em>fly.</em></h1>
-  <p>Occupational Therapy for children &amp; adults<br>across the Waterberg District, Limpopo</p>
+  <div class="mark"><svg viewBox="0 0 40 40">${MARK}</svg><div><b>Robin Hobbs</b><small>${t.name}</small></div></div>
+  <h1>${t.title}</h1>
+  <p>${t.sub}</p>
 </div>
 <img class="tree" src="data:image/png;base64,${treePng.toString('base64')}">
 <div class="band"></div>
 </body></html>`;
 const fontUrl = n => 'data:font/woff2;base64,' + fs.readFileSync(path.join(SRC, 'assets/fonts', n + '.woff2')).toString('base64');
 
-async function treeShot(browser) {
+async function treeShot(browser, url = '/') {
   const DIST = path.join(root, 'dist');
   if (!fs.existsSync(path.join(DIST, 'index.html'))) throw new Error('Run `npm run build` first');
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2' };
@@ -59,7 +66,7 @@ async function treeShot(browser) {
     res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
   }).listen(0);
   const page = await browser.newPage({ viewport: { width: 1366, height: 900 }, deviceScaleFactor: 1.4, reducedMotion: 'reduce' });
-  await page.goto(`http://localhost:${server.address().port}/`, { waitUntil: 'networkidle' });
+  await page.goto(`http://localhost:${server.address().port}${url}`, { waitUntil: 'networkidle' });
   await page.addStyleTag({ content: '.wa-float,.ribbon{display:none!important}html,body,.hero{background:transparent!important}' });
   await page.waitForTimeout(500);
   const buf = await page.locator('#tree').screenshot({ omitBackground: true });
@@ -77,7 +84,8 @@ const shot = async (html, w, h, file) => {
   await page.close();
   return buf;
 };
-await shot(ogHtml(await treeShot(browser)), 1200, 630, path.join(SRC, 'assets/og.png'));
+await shot(ogHtml(await treeShot(browser), OG_TEXT.en), 1200, 630, path.join(SRC, 'assets/og.png'));
+await shot(ogHtml(await treeShot(browser, '/af/'), OG_TEXT.af), 1200, 630, path.join(SRC, 'assets/og-af.png')); // tree with the Afrikaans seed words
 
 const icon = (size, bg, pad) => `<html data-transparent><body style="margin:0;width:${size}px;height:${size}px;${bg ? `background:${bg}` : 'background:transparent'}">
 <svg viewBox="2 2 36 36" style="display:block;width:${size - 2 * pad}px;height:${size - 2 * pad}px;margin:${pad}px">${MARK}</svg></body></html>`;
@@ -101,4 +109,4 @@ imgs.forEach(([s, buf], i) => {
   offset += buf.length;
 });
 fs.writeFileSync(path.join(SRC, 'favicon.ico'), Buffer.concat([head, ...imgs.map(([, b]) => b)]));
-console.log('Wrote src/assets/og.png, favicon.svg, favicon.ico, apple-touch-icon.png, assets/icons/*');
+console.log('Wrote src/assets/og.png, og-af.png, favicon.svg, favicon.ico, apple-touch-icon.png, assets/icons/*');

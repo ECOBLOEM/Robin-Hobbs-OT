@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="{{page.htmlLang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{page.title}}</title>
 <meta name="description" content="{{page.description}}">
 <link rel="canonical" href="{{page.url}}">
+<link rel="alternate" hreflang="en-ZA" href="{{page.enUrl}}">
+<link rel="alternate" hreflang="af-ZA" href="{{page.afUrl}}">
+<link rel="alternate" hreflang="x-default" href="{{page.enUrl}}">
 <meta name="theme-color" content="#F5EFE4">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +16,15 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{name}}">
-<meta property="og:locale" content="en_ZA">
+<meta property="og:locale" content="{{page.locale}}">
+<meta property="og:locale:alternate" content="{{page.altLocale}}">
 <meta property="og:title" content="{{page.title}}">
 <meta property="og:description" content="{{page.description}}">
 <meta property="og:url" content="{{page.url}}">
-<meta property="og:image" content="{{siteUrl}}/assets/og.png">
+<meta property="og:image" content="{{siteUrl}}{{page.og}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A tree in blossom releasing dandelion seeds into the wind, a robin on a branch — Robin Hobbs Occupational Therapy">
+<meta property="og:image:alt" content="[[A tree in blossom releasing dandelion seeds into the wind, a robin on a branch — Robin Hobbs Occupational Therapy]]">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>

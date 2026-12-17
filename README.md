@@ -19,6 +19,25 @@ Practice details (phone, hours, areas, HPCSA number, practice number, the rooms'
 
 Save, commit, push → Netlify rebuilds automatically.
 
+## Afrikaans (/af/)
+
+English is the main site at the normal URLs; the Afrikaans version lives under `/af/`. Nobody is redirected by browser language: everyone lands on English and can switch with **EN | AF** (header on desktop, inside the menu on phones, and in the footer), which always goes to the same page in the other language.
+
+| English | Afrikaans |
+|---|---|
+| `/` | `/af/` |
+| `/services/` | `/af/dienste/` |
+| `/about/` | `/af/oor-robin/` |
+| `/faq/` | `/af/vrae/` |
+| `/for-parents/` | `/af/vir-ouers/` |
+| `/privacy/` | `/af/privaatheid/` |
+| `/thanks.html` | `/af/dankie.html` |
+| `/404.html` | `/af/404.html` |
+
+Both languages are built from the same templates. Translatable English is marked `[[like this]]` in `src/`, and **`i18n/af.mjs`** holds the routes above plus every English → Afrikaans pair (page titles and descriptions, config text like hours and the WhatsApp message, and the seed words included). The build stops with a list if any `[[…]]` has no Afrikaans, so a change to the English can't silently leave the Afrikaans behind: change the English, then add or update its line in `i18n/af.mjs`. Afrikaans pages get `lang="af-ZA"`, hreflang links to their English twin (and back), their own share image (`src/assets/og-af.png`, made by `tools/make-assets.mjs`) and a place in the sitemap. The one contact form has a hidden `language` field (English / Afrikaans), so Netlify shows which version someone used.
+
+**DRAFT — Robin to review the Afrikaans** on every page: `/af/` (home, including the step captions and the seed words), `/af/dienste/`, `/af/oor-robin/`, `/af/vrae/`, `/af/vir-ouers/`, `/af/privaatheid/`, `/af/dankie.html`, `/af/404.html`, the header, footer and menu, and the Afrikaans share image. Edit the wording in `i18n/af.mjs`.
+
 ## How it's built
 
 No frameworks, no dependencies at build time. `tools/build.mjs` (plain Node) turns `src/` into `dist/`:
@@ -31,6 +50,7 @@ No frameworks, no dependencies at build time. `tools/build.mjs` (plain Node) tur
 
 ```
 site.config.js        settings + the LAUNCHED switch
+i18n/af.mjs           Afrikaans: page addresses + every English → Afrikaans string
 src/
   index.html          home: tree hero → what is OT → chapters → about → where → FAQ → form
   services/ for-parents/ about/ faq/ privacy/
@@ -107,6 +127,7 @@ Netlify Forms, form name `contact`, honeypot `bot-field`, success page `/thanks.
 - [x] Robin's portrait (original in `src/assets/img/_originals/robin.jpg`; to replace it, swap that file and run `node tools/make-portrait.mjs`, adjusting `CROP` if the framing changes)
 - [ ] Photos of the rooms (`src/assets/img/`)
 - [ ] Robin to review the About page story in her own words
+- [ ] Robin to review the Afrikaans version (DRAFT, see **Afrikaans** above)
 - [ ] Robin to review the **For parents** page (`src/for-parents/`, DRAFT): the signs listed for each age group, the wording of "What happens next", and that nothing reads as a diagnosis or a promise
 - [ ] Confirm the cancellation policy (`src/faq/`, marked TODO)
 - [ ] Exact opening date (optional countdown on the ribbon)

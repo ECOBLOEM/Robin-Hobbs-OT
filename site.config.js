@@ -32,6 +32,7 @@ export default {
     town: 'Modimolle',
     province: 'Limpopo',
     postalCode: '',            // TODO: confirm with Robin, then fill in (shown in structured data only)
+    af: { room: 'Kamer 1', street: 'Vos Straat 2' }, // how the address reads on the Afrikaans pages
   },
   languages: 'English · Afrikaans',
   payment: 'Cash practice · rates on request',

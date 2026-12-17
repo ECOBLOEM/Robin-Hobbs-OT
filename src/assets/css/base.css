@@ -75,6 +75,22 @@ nav.top[data-open] .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
   .mark small{letter-spacing:.1em}
 }
 .navlinks .menu-cta{display:none}
+/* EN | AF: in the header on desktop, inside the menu on phones, and in the footer */
+.lang{display:flex;align-items:center;gap:.15rem;font-size:.78rem;letter-spacing:.12em;font-weight:600}
+.lang a{display:inline-grid;place-items:center;min-width:2.1rem;min-height:2.1rem;padding:0 .2rem;border-radius:8px;text-decoration:none;color:var(--ink-soft)}
+.lang a:hover{color:var(--terra-ink)}
+.lang a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:2px;text-underline-offset:5px}
+.lang .sep{color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.navlinks .menu-lang{display:none}
+@media(max-width:860px){
+  .navend .lang{display:none}
+  .navlinks .menu-lang{display:block;margin-top:.6rem;padding-top:.8rem;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+  .navlinks .menu-lang .lang{font-family:var(--body);font-size:.9rem}
+  .navlinks .menu-lang .lang a{display:inline-grid;min-width:44px;min-height:44px;padding:0}
+}
+.site-foot .lang a{color:color-mix(in srgb,var(--paper) 70%,transparent);min-height:auto}
+.site-foot .lang a[aria-current]{color:var(--paper)}
+.site-foot .lang .sep{color:color-mix(in srgb,var(--paper) 35%,transparent)}
 @media(max-width:520px){
   nav.top .wrap{gap:.5rem}
   .mark{gap:.5rem}.mark svg{width:32px;height:32px}

@@ -40,6 +40,7 @@ body:has(.ribbon){--ribbon-h:38px}
 .hero .name{width:fit-content;font-size:clamp(2.9rem,4.6vw,4.4rem);line-height:1}
 .hero .name span{display:block;white-space:nowrap}
 .hero .name .n2{font-size:.536em;letter-spacing:-.005em;margin-top:.22em} /* sized so both lines are the same width */
+.hero .name .n2:lang(af){font-size:.79em;margin-top:.12em} /* "Arbeidsterapie" is shorter: same width as "Robin Hobbs" */
 .hero .name,.hero .practice{transform-origin:0 0}
 .hero .practice{margin-top:var(--sp-3);max-width:32rem;font-size:1rem;line-height:1.5;color:var(--ink-soft);text-wrap:balance}
 .hero .practice b{color:var(--terra-ink);font-weight:600}

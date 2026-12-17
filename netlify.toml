@@ -7,6 +7,12 @@
   # dev-only dependency (screenshots); don't download browsers on Netlify
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
 
+# Afrikaans pages that don't exist get the Afrikaans "not found" page
+[[redirects]]
+  from = "/af/*"
+  to = "/af/404.html"
+  status = 404
+
 [[headers]]
   for = "/*"
   [headers.values]

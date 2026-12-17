@@ -183,7 +183,7 @@ function setBird(t) {
 placeBird(0, 0);
 
 /* ===== seeds: dandelion parachutes on one canvas layer ===== */
-const WORDS = ['write my name', 'dress myself', 'make friends', 'back to work', 'cook again', 'home on my own'];
+const WORDS = hero.dataset.words.split('|'); // in the page's language (src/index.html + i18n/af.mjs)
 const FLUFF = ['#D4A24C', '#9DB08F', '#D98A66', '#B48AA5', '#C9B79C'];
 const sky = { canvas: null, ctx: null, dpr: 1, seeds: [], sprites: [], wordSprites: [], ready: false, running: false, last: 0,
   userWind: 0, scrollV: 0, lastY: scrollY, emitted: false, queue: 0, nextAt: 0, wordIdx: 0 };
@@ -311,7 +311,7 @@ function release(s, now) {
 /* reduced motion: a few seeds already in the air, nothing moves */
 function stillSeeds() {
   const g = document.getElementById('stillSeeds');
-  [[150, 52, -.2, 'write my name'], [455, 66, .15, 'back to work'], [118, 175, .25], [500, 150, -.15], [222, 22, .1]].forEach(([x, y, r, word], i) => {
+  [[150, 52, -.2, WORDS[0]], [455, 66, .15, WORDS[3]], [118, 175, .25], [500, 150, -.15], [222, 22, .1]].forEach(([x, y, r, word], i) => {
     const s = mk('g', {transform: `translate(${x} ${y}) rotate(${r * 57})`}, g);
     mk('path', {d: 'M0 14 V-6', stroke: '#7A6A58', 'stroke-width': .9}, s);
     mk('ellipse', {cy: 16, rx: 1.8, ry: 3.8, fill: '#8A6A4E'}, s);
