@@ -24,8 +24,15 @@ export default {
   hours: 'Monday–Friday, 08:00–17:00',
   hoursShort: 'Mon–Fri · 08:00–17:00',
   areas: ['Modimolle', 'Bela-Bela', 'Mookgophong', 'Mokopane'],
-  rooms: '',                   // street address of the rooms — leave '' while mobile-only
-  roomsComing: 'Rooms in Modimolle coming soon',
+  // Robin's rooms: the one place the address lives (home, contact, footer, About, FAQ, structured data).
+  // "Get Directions" opens a Google Maps search for street + town (the room number confuses Maps).
+  address: {
+    room: 'Room 1',
+    street: '2 Vos Street',
+    town: 'Modimolle',
+    province: 'Limpopo',
+    postalCode: '',            // TODO: confirm with Robin, then fill in (shown in structured data only)
+  },
   languages: 'English · Afrikaans',
   payment: 'Cash practice · rates on request',
 
@@ -33,8 +40,6 @@ export default {
   siteUrl: 'https://robinhobbsot.netlify.app', // change when the domain is connected
 
   // Used for Google's structured data (search results / maps)
-  locality: 'Modimolle',
-  region: 'Limpopo',
   languageCodes: ['en', 'af'],
   openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' },
 };

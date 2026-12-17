@@ -94,6 +94,7 @@
 .ledger b{font-family:var(--display);font-weight:500;font-size:1.1rem}
 .ledger span{color:var(--ink-soft)}
 .ledger small{display:block;font-size:.85rem;color:var(--ink-soft)}
+.ledger a,.facts dd a{color:var(--terra-ink);text-underline-offset:3px}
 .approach{display:grid;gap:1.5rem;margin-top:1rem;list-style:none;counter-reset:a}
 .approach li{counter-increment:a;display:grid;grid-template-columns:2.6rem 1fr;gap:.8rem}
 .approach li::before{content:counter(a,decimal-leading-zero);font-family:var(--display);color:var(--terra-ink);font-size:1.1rem;padding-top:.1rem}

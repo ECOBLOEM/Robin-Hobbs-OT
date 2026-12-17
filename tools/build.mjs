@@ -18,6 +18,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(root, 'src'), OUT = path.join(root, 'dist');
 const config = (await import(pathToFileURL(path.join(root, 'site.config.js')).href + '?' + Date.now())).default;
 
+const nb = s => s.replace(/ /g, '\u00a0');
 const data = {
   ...config,
   year: new Date().getFullYear(),
@@ -25,6 +26,10 @@ const data = {
   tel: `tel:${config.phoneIntl}`,
   areasList: config.areas.join(' · '),
   areasSentence: config.areas.slice(0, -1).join(', ') + ' and ' + config.areas.at(-1),
+  // no-break spaces keep "Room 1" and "2 Vos Street" whole when the line wraps
+  addressStreet: `${nb(config.address.room)}, ${nb(config.address.street)}`,
+  addressLine: `${nb(config.address.room)}, ${nb(config.address.street)}, ${config.address.town}, ${config.address.province}`,
+  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${config.address.street}, ${config.address.town}, ${config.address.province}, South Africa`),
   cta: config.LAUNCHED ? 'Book a Session' : 'Join the List',
 };
 
@@ -68,7 +73,8 @@ function schemaFor(page, html) {
       name: c.name, url: `${c.siteUrl}/`, description: page.description,
       telephone: c.phoneIntl, ...(c.email && { email: c.email }),
       image: `${c.siteUrl}/assets/og.png`, logo: `${c.siteUrl}/assets/icons/icon-512.png`,
-      address: { '@type': 'PostalAddress', ...(c.rooms && { streetAddress: c.rooms }), addressLocality: c.locality, addressRegion: c.region, addressCountry: 'ZA' },
+      address: { '@type': 'PostalAddress', streetAddress: `${c.address.room}, ${c.address.street}`, addressLocality: c.address.town, addressRegion: c.address.province, ...(c.address.postalCode && { postalCode: c.address.postalCode }), addressCountry: 'ZA' },
+      hasMap: data.maps,
       areaServed: c.areas.map(name => ({ '@type': 'City', name })),
       openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: c.openingHours.days, opens: c.openingHours.opens, closes: c.openingHours.closes }],
       knowsLanguage: c.languageCodes,

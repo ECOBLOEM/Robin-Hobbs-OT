@@ -12,9 +12,9 @@
       <div>
         <h2>Where</h2>
         <ul>
-          <li>Home &amp; school visits</li>
-          {{#areas}}<li>{{areasList}}</li>{{/areas}}
-          <li>{{#rooms}}{{rooms}}{{/rooms}}{{^rooms}}{{roomsComing}}{{/rooms}}</li>
+          <li>{{addressStreet}}<br>{{address.town}}, {{address.province}}</li>
+          <li><a href="{{maps}}" target="_blank" rel="noopener">Get Directions</a></li>
+          <li>Home &amp; school visits: {{areasList}}</li>
         </ul>
       </div>
       <div>

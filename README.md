@@ -15,7 +15,7 @@ LAUNCHED: false,   // ← flip to true when the practice opens
 | `false` | "Opening early 2027 in the Waterberg" ribbon, **Join the List** buttons, waiting-list form, "When do you open?" FAQ |
 | `true`  | No ribbon, **Book a Session** buttons, booking form, "within one working day" copy |
 
-Practice details (phone, hours, areas, HPCSA number, practice number, rooms address, email, site URL) also live in `site.config.js`. Leave a value as `''` to hide it — e.g. set `practiceNo` once the BHF number arrives, `rooms` once there's an address, `email` once there is one.
+Practice details (phone, hours, areas, HPCSA number, practice number, the rooms' `address`, email, site URL) also live in `site.config.js`. Leave a value as `''` to hide it — e.g. set `practiceNo` once the BHF number arrives, `email` once there is one. The address shows on the home page (Where to Find Robin, FAQ, contact), in the footer, on About, FAQ, Services and the privacy notice, and in the structured data; **Get Directions** opens a Google Maps search (no embedded map).
 
 Save, commit, push → Netlify rebuilds automatically.
 
@@ -83,7 +83,7 @@ One scale, defined in `base.css` (`:root`) and used everywhere. Use these values
 ## SEO & performance
 
 - Every page has its own title and description (front matter), canonical URL, Open Graph / social tags and the share image `src/assets/og.png` (1200×630).
-- The build writes `sitemap.xml`, `robots.txt` and `site.webmanifest` from `siteUrl`, and adds structured data: `MedicalBusiness` on the home page (phone, hours, areas, languages, address once `rooms` is set) and `FAQPage` on /faq/ (built from the questions on that page).
+- The build writes `sitemap.xml`, `robots.txt` and `site.webmanifest` from `siteUrl`, and adds structured data: `MedicalBusiness` on the home page (phone, hours, areas, languages, full postal address, map link) and `FAQPage` on /faq/ (built from the questions on that page).
 - Fonts are self-hosted, trimmed to the weights and characters used, and preloaded. All CSS is inlined at build time. There are no third-party requests.
 - Lighthouse (mobile, local): Performance 97–99, Accessibility 100, Best Practices 100, SEO 100 on every page. Run it again on the live Netlify URL after deploying.
 
@@ -100,7 +100,8 @@ Netlify Forms, form name `contact`, honeypot `bot-field`, success page `/thanks.
 ## Still to fill in
 
 - [ ] BHF practice number → `practiceNo`
-- [ ] Rooms address in Modimolle → `rooms`
+- [x] Rooms address in Modimolle → `address` (Room 1, 2 Vos Street)
+- [ ] Postal code for the rooms → `address.postalCode` (left out until confirmed)
 - [ ] Practice email (optional) → `email`
 - [ ] Domain → `siteUrl` + Netlify domain settings
 - [x] Robin's portrait (original in `src/assets/img/_originals/robin.jpg`; to replace it, swap that file and run `node tools/make-portrait.mjs`, adjusting `CROP` if the framing changes)
