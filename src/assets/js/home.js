@@ -1,4 +1,6 @@
 /* Home page:
+   0. Intro: the practice name opens large and centred with one seed drifting beside it; scrolling
+      glides the name into the heading position and the seed down onto the ground, where it sprouts.
    1. Hero "Grow, then fly": the tree grows as you scroll (roots first), the camera pulls back
       as it grows, the six therapy steps appear as captions, a robin lands at "Independence",
       the tree blossoms and releases dandelion seeds into the wind, then the robin flies off.
@@ -16,7 +18,12 @@ const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag)
 
 const hero = document.querySelector('.hero');
 const treeSvg = document.getElementById('tree');
-const progressOf = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+const smooth01 = t => t * t * (3 - 2 * t);
+/* scroll position in the hero → intro progress t (0–1, over the first ~100vh), then growth s (0–6.6) */
+function heroProgress() {
+  const r = hero.getBoundingClientRect(), y = -r.top, introPx = innerHeight * .95;
+  return {t: clamp(y / introPx), s: clamp((y - introPx) / (r.height - innerHeight - introPx)) * 6.6};
+}
 
 /* ===== TREE (same look as before) ===== */
 const branches = [...treeSvg.querySelectorAll('.br')];
@@ -61,7 +68,8 @@ const groundY = x => 606 + 1.5 * Math.sin((x - 300) / 23) + .9 * Math.sin((x - 3
     }
   });
 }
-const sprout = document.getElementById('sprout');
+const sprout = document.getElementById('sprout'), sproutGrow = document.getElementById('sproutGrow');
+const groundEls = [document.getElementById('soil'), document.getElementById('groundTop')];
 
 /* ===== FOLIAGE: layered organic clusters — soft outer edge, shadow side, mid tone, light side, single leaves ===== */
 const GREEN = {light: '#A9BF8E', mid: '#7E9C76', dark: '#4C6F55'};
@@ -241,11 +249,12 @@ function spawnSeed(now, word) {
   });
 }
 /* words only show in open sky: not over the canopy (an ellipse inside its box), the headline or the caption card */
-const caption = hero.querySelector('.caption'), heading = hero.querySelector('h1'), stage = hero.querySelector('.stage');
+const caption = hero.querySelector('.caption'), stage = hero.querySelector('.stage');
+const nameEl = hero.querySelector('.name'), practiceEl = hero.querySelector('.practice'), tagline = hero.querySelector('.tagline');
 function obstacles() {
   const l = leavesG.getBoundingClientRect(), st = stage.getBoundingClientRect();
   return {ell: {cx: l.left + l.width / 2, cy: l.top + l.height / 2, rx: l.width / 2, ry: l.height / 2},
-    rects: [caption, heading].map(e => e.getBoundingClientRect()).filter(r => r.width),
+    rects: [caption, nameEl, practiceEl, tagline].map(e => e.getBoundingClientRect()).filter(r => r.width),
     area: {left: 4, right: innerWidth - 4, top: Math.max(st.top, 0), bottom: Math.min(st.bottom, innerHeight)}}; // whole word on screen, inside the hero
 }
 function inOpenSky(d, ob) {
@@ -312,11 +321,88 @@ function stillSeeds() {
   });
 }
 
+/* ===== intro: the name opens large and centred, then glides into the heading position =====
+   Its resting place is the normal layout; the intro only adds a transform (translate + scale) on top. */
+const introHint = hero.querySelector('.intro-hint'), dseed = hero.querySelector('.drift-seed');
+let intro = null; // measured layout: where the name and practice line rest, and where they start
+function measureIntro() {
+  const ribbon = document.querySelector('.ribbon'); // at the very top the ribbon pushes the stage's bottom edge off screen
+  const W = stage.clientWidth, H = stage.clientHeight - (ribbon ? ribbon.offsetHeight : 0) - (narrow.matches ? 56 : 24); // and keep clear of the "Scroll" hint
+  const box = el => ({x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight});
+  const n = box(nameEl), p = box(practiceEl);
+  const kN = Math.min(narrow.matches ? 1.75 : 2.05, W * (narrow.matches ? .74 : .66) / n.w, H * .5 / n.h);
+  const kP = narrow.matches ? 1 : Math.min(1.3, kN * .7);
+  const gap = narrow.matches ? 14 : 28, total = n.h * kN + gap + p.h * kP;
+  const top = Math.max(8, (H - total) / 2 - H * .04);
+  // phones: everything is centred; desktop: one left edge for both, the group centred on the stage
+  const left = (W - Math.max(n.w * kN, p.w * kP)) / 2;
+  const nx = narrow.matches ? (W - n.w * kN) / 2 : left, px = narrow.matches ? (W - p.w * kP) / 2 : left;
+  // the seed hangs beside "Robin Hobbs": on phones in the margin to its right (the stage has a 16px gutter each side)
+  const end = nx + n.w * kN, margin = Math.min((end + W + 16) / 2, W + 16 - 28);
+  intro = {n, p, kN, kP, from: {n: {x: nx, y: top}, p: {x: px, y: top + n.h * kN + gap}},
+    seedAt: narrow.matches ? {x: margin, y: top + n.h * kN * .5} : {x: end + 46, y: top + n.h * kN * .38}};
+}
+function placeIntro(t) {
+  const e = smooth01(clamp(t / .7));
+  [[nameEl, intro.n, intro.from.n, intro.kN], [practiceEl, intro.p, intro.from.p, intro.kP]].forEach(([el, rest, from, k]) => {
+    el.style.transform = e >= 1 ? '' : `translate(${lerp(from.x - rest.x, 0, e).toFixed(1)}px,${lerp(from.y - rest.y, 0, e).toFixed(1)}px) scale(${lerp(k, 1, e).toFixed(4)})`;
+  });
+  const tg = clamp((t - .5) / .35);
+  tagline.style.opacity = tg.toFixed(2); tagline.style.transform = tg < 1 ? `translateY(${((1 - tg) * 10).toFixed(1)}px)` : '';
+  introHint.style.opacity = (1 - clamp(t / .15)).toFixed(2);
+}
+
+/* the seed: drifts beside the name, then (scroll-driven) down onto the ground line, where it sprouts */
+{
+  const ray = []; for (let a = -78; a <= 78; a += 13) {
+    const r = a * Math.PI / 180, L = 13 + (Math.abs(a) < 40 ? 1.5 : 0), ex = Math.sin(r) * L, ey = -6 - Math.cos(r) * L;
+    ray.push(`M0 -6L${f1(ex)} ${f1(ey)}M${f1(ex)} ${f1(ey)}l${f1(Math.sin(r - .5) * 3)} ${f1(-Math.cos(r - .5) * 3)}M${f1(ex)} ${f1(ey)}l${f1(Math.sin(r + .5) * 3)} ${f1(-Math.cos(r + .5) * 3)}`);
+  }
+  mk('path', {d: 'M0 14V-6', stroke: '#7A6A58', 'stroke-width': .9, 'stroke-linecap': 'round'}, dseed);
+  mk('ellipse', {cy: 16, rx: 1.8, ry: 3.8, fill: '#8A6A4E'}, dseed);
+  mk('path', {d: ray.join(''), fill: 'none', stroke: '#D4A24C', 'stroke-width': .85, 'stroke-linecap': 'round'}, dseed);
+}
+const born = performance.now();
+let seedT = 0, seedS = 0, seedLoop = false;
+function landPoint() { // where the ground line meets the seedling, in stage pixels, for the current camera
+  const m = treeSvg.getScreenCTM(), st = stage.getBoundingClientRect(); if (!m) return null;
+  const pt = treeSvg.createSVGPoint(); pt.x = 300; pt.y = 607;
+  const q = pt.matrixTransform(m); return {x: q.x - st.left, y: q.y - st.top, k: m.a};
+}
+function placeSeed(now) {
+  const L = landPoint(); if (!L) return;
+  const u = smooth01(clamp((seedT - .08) / .92)), A = intro.seedAt;
+  const entry = ease(clamp((now - born) / 3200)), sway = (1 - u); // on load it drifts down into place
+  const ax = A.x - (1 - entry) * 34, ay = A.y - (1 - entry) * 110;
+  // phones: it falls straight down the margin (clear of the text gliding up) and only swings in to the middle near the ground
+  const C = narrow.matches ? {x: ax, y: L.y} : {x: lerp(ax, L.x, .55) + 90, y: lerp(ay, L.y, .3)};
+  const w = 1 - u, x = w * w * ax + 2 * w * u * C.x + u * u * L.x, y = w * w * ay + 2 * w * u * C.y + u * u * L.y;
+  const dx = Math.sin(now / 1500) * 9 * sway, dy = Math.sin(now / 1050 + 1) * 5 * sway;
+  const rot = (Math.sin(now / 1500 + .7) * 11 + (u > 0 && u < 1 ? Math.sin(u * 9) * 9 : 0)) * sway;
+  const k = lerp(narrow.matches ? (innerWidth < 360 ? 1.15 : 1.35) : 1.8, clamp(L.k * 1.1, .8, 1.5), u);
+  dseed.style.transform = `translate(${(x + dx - 22).toFixed(1)}px,${(y + dy - 45).toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${k.toFixed(3)})`;
+  // after landing it gives way to the seedling
+  dseed.style.opacity = (Math.min(entry * 1.6, 1) * (1 - clamp((seedS - .04) / .12))).toFixed(2);
+}
+function seedTick(now) {
+  placeSeed(now);
+  if (seedT < 1) requestAnimationFrame(seedTick); else seedLoop = false;
+}
+function wakeSeed() { if (!seedLoop && !reduce) { seedLoop = true; requestAnimationFrame(seedTick); } }
+
 /* ===== scroll loop ===== */
 let ticking = false;
 function frame() {
   ticking = false;
-  const s = reduce ? 6.6 : progressOf(hero) * 6.6, now = performance.now();
+  const pr = reduce ? {t: 1, s: 6.6} : heroProgress(), t = pr.t, s = pr.s, now = performance.now();
+  if (!reduce) {
+    placeIntro(t);
+    seedT = t; seedS = s;
+    if (s < .2) { placeSeed(now); if (t < 1) wakeSeed(); } else dseed.style.opacity = 0;
+    const g = clamp((t - .65) / .35); // the ground fades in as the seed lands
+    groundEls.forEach(el => { el.style.opacity = g.toFixed(2); });
+    hero.style.setProperty('--steps-in', clamp(s / .25).toFixed(2));
+  }
   branches.forEach(b => { b.style.strokeDashoffset = b.dataset.l * (1 - ease(clamp((s - +b.dataset.s) / (+b.dataset.d || 1)))); });
   leafEls.forEach(l => l.classList.toggle('on', s >= +l.dataset.s + .5));
   const cur = Math.min(5, Math.floor(s));
@@ -327,17 +413,22 @@ function frame() {
   hero.classList.toggle('leafy', s >= 1.4);
   hero.classList.toggle('done', cur === 5); // hides "Scroll to grow"
   // the seedling hands over to the trunk: gone completely by the time the trunk starts rising (s .45)
-  const sp = 1 - clamp((s - .3) / .15);
+  // it breaks through where the intro seed landed (s 0–.15)
+  const grow = reduce ? 1 : clamp(s / .15), sp = (1 - clamp((s - .3) / .15)) * Math.min(1, grow * 2);
+  sproutGrow.style.transform = grow < 1 ? `scale(${(.15 + .85 * ease(grow)).toFixed(3)})` : '';
   sprout.style.opacity = sp.toFixed(2); sprout.style.visibility = sp > 0 ? '' : 'hidden';
-  lede.style.opacity = narrow.matches ? (1 - clamp((s - .15) / .7)).toFixed(2) : '';
+  const ledeIn = reduce ? 1 : clamp((t - (narrow.matches ? .75 : .6)) / .3);
+  lede.style.opacity = (narrow.matches ? Math.min(ledeIn, 1 - clamp((s - .15) / .7)) : ledeIn).toFixed(2);
   setBird(reduce ? 1 : s >= 6.25 ? 2 : s >= 5.25 ? 1 : s < 5.05 ? 0 : bTarget);
   release(s, now);
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } if (sky.seeds.length) wakeSky(); }, {passive: true});
-addEventListener('resize', () => { measure(); frame(); });
-measure();
+addEventListener('resize', () => { measure(); measureIntro(); frame(); });
+measure(); measureIntro();
+if (document.fonts) document.fonts.ready.then(() => { measureIntro(); frame(); });
 if (reduce) stillSeeds();
 frame();
+hero.classList.add('ready');
 
 /* ===== landing seeds: float down into later sections and sprout ===== */
 const spots = document.querySelectorAll('.landing');
