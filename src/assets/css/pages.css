@@ -9,7 +9,7 @@
 .page-hero .lede{margin-top:var(--sp-3);font-size:1.18rem;color:var(--ink-soft);max-width:46ch}
 .page-hero .doodle{justify-self:end;width:min(240px,100%)}
 .page-hero .note{font-family:var(--hand);font-size:1.5rem;color:var(--terra-ink);line-height:1.15;transform:rotate(-3deg);margin-top:1rem;max-width:18ch}
-@media(max-width:760px){.page-hero .wrap{grid-template-columns:1fr;gap:1.5rem}.page-hero .doodle{justify-self:start;width:150px;order:-1}}
+@media(max-width:760px){.page-hero .wrap{grid-template-columns:1fr;gap:var(--sp-4)}.page-hero .doodle{justify-self:start;width:150px;order:-1}}
 
 /* in-page jump links */
 .jump{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:var(--sp-4);list-style:none}
@@ -41,7 +41,13 @@
   .svc .wrap{grid-template-columns:1fr}
   .svc .side{position:static}
   .svc.dark{border-radius:28px;margin-inline:0}
-  .cond .pair{grid-template-columns:1fr;gap:1rem}
+  .cond .pair{grid-template-columns:1fr;gap:var(--sp-3);margin-top:var(--sp-3)}
+  .cond h4{margin-bottom:var(--sp-1)}
+  .cond ul{gap:var(--sp-1)}
+  .svc .flag{margin-top:var(--sp-3)}
+  .checks{gap:var(--sp-3)}
+  .story h2{margin:var(--sp-5) 0 var(--sp-3)}
+  .approach{gap:var(--sp-4)}
 }
 
 /* ---------- practical info strip ---------- */

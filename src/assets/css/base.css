@@ -35,6 +35,7 @@ a{color:inherit}
 .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink-soft)}
 /* heading rhythm: eyebrow → heading → text */
 .eyebrow + .display,.eyebrow + h1,.eyebrow + h2{margin-top:var(--sp-2)}
+@media(max-width:860px){.display{text-wrap:balance}} /* phones: no single word left alone on a heading's last line */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- prelaunch ribbon ---------- */

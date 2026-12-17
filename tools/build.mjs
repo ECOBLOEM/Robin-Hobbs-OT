@@ -25,7 +25,7 @@ const data = {
   tel: `tel:${config.phoneIntl}`,
   areasList: config.areas.join(' · '),
   areasSentence: config.areas.slice(0, -1).join(', ') + ' and ' + config.areas.at(-1),
-  cta: config.LAUNCHED ? 'Book a session' : 'Join the list',
+  cta: config.LAUNCHED ? 'Book a Session' : 'Join the List',
 };
 
 const partial = name => fs.readFileSync(path.join(SRC, '_partials', name + '.html'), 'utf8');

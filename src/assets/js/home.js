@@ -401,7 +401,9 @@ function frame() {
     if (s < .2) { placeSeed(now); if (t < 1) wakeSeed(); } else dseed.style.opacity = 0;
     const g = clamp((t - .65) / .35); // the ground fades in as the seed lands
     groundEls.forEach(el => { el.style.opacity = g.toFixed(2); });
-    hero.style.setProperty('--steps-in', clamp(s / .25).toFixed(2));
+    // phones: "Scroll to grow" sits where the caption card will be, so it fades out before the card fades in
+    hero.style.setProperty('--steps-in', (narrow.matches ? clamp((s - .12) / .25) : clamp(s / .25)).toFixed(2));
+    hero.style.setProperty('--grow-hint', (clamp((t - .85) / .15) * (1 - clamp(s / .1))).toFixed(2));
   }
   branches.forEach(b => { b.style.strokeDashoffset = b.dataset.l * (1 - ease(clamp((s - +b.dataset.s) / (+b.dataset.d || 1)))); });
   leafEls.forEach(l => l.classList.toggle('on', s >= +l.dataset.s + .5));
@@ -417,8 +419,7 @@ function frame() {
   const grow = reduce ? 1 : clamp(s / .15), sp = (1 - clamp((s - .3) / .15)) * Math.min(1, grow * 2);
   sproutGrow.style.transform = grow < 1 ? `scale(${(.15 + .85 * ease(grow)).toFixed(3)})` : '';
   sprout.style.opacity = sp.toFixed(2); sprout.style.visibility = sp > 0 ? '' : 'hidden';
-  const ledeIn = reduce ? 1 : clamp((t - (narrow.matches ? .75 : .6)) / .3);
-  lede.style.opacity = (narrow.matches ? Math.min(ledeIn, 1 - clamp((s - .15) / .7)) : ledeIn).toFixed(2);
+  lede.style.opacity = (reduce ? 1 : clamp((t - .6) / .3)).toFixed(2); // (hidden on phones)
   setBird(reduce ? 1 : s >= 6.25 ? 2 : s >= 5.25 ? 1 : s < 5.05 ? 0 : bTarget);
   release(s, now);
 }

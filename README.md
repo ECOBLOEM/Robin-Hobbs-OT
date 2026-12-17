@@ -12,8 +12,8 @@ LAUNCHED: false,   // ← flip to true when the practice opens
 
 | `LAUNCHED` | What the site shows |
 |---|---|
-| `false` | "Opening early 2027 in the Waterberg" ribbon, **Join the list** buttons, waiting-list form, "When do you open?" FAQ |
-| `true`  | No ribbon, **Book a session** buttons, booking form, "within one working day" copy |
+| `false` | "Opening early 2027 in the Waterberg" ribbon, **Join the List** buttons, waiting-list form, "When do you open?" FAQ |
+| `true`  | No ribbon, **Book a Session** buttons, booking form, "within one working day" copy |
 
 Practice details (phone, hours, areas, HPCSA number, practice number, rooms address, email, site URL) also live in `site.config.js`. Leave a value as `''` to hide it — e.g. set `practiceNo` once the BHF number arrives, `rooms` once there's an address, `email` once there is one.
 
@@ -61,8 +61,8 @@ node tools/hero-frames.mjs 390 844 screenshots/hero        # hero frames (add 'r
 ## Home hero: "Grow, then fly"
 
 The growing tree is the hero (`src/index.html` + `src/assets/js/home.js`):
-- It opens on an intro: the practice name ("Robin Hobbs / Occupational Therapy", two lines kept whole and sized to the same width), the practice line "Waterberg District · Adult physical rehabilitation & paediatric intervention", a single dandelion seed drifting beside the name and a "Scroll ↓" hint. Nothing else shows yet. Over roughly the first screen of scrolling the name glides up and shrinks into the heading position (its resting place is the normal layout; the intro only adds a transform), "Grow, then *fly.*" fades in under it, and the seed drifts down (on phones, down the margin beside the text) onto the ground line as the ground fades in. It all reverses when you scroll back up. Then the growth below begins.
-- Where the seed lands, a seedling breaks through a hand-drawn soil line with grass (the ground fades out at the edges of whatever the camera shows, via the `fadeX` mask). Scroll grows it roots first (Listen & assess), then the trunk takes over from the seedling, then branches and foliage. The foliage is generated in `home.js`: each cluster is a soft outer edge, a shadow side, a mid tone, a light side and a few single leaves (no SVG filters, so it stays light on phones). A "camera" starts close on the roots and pulls back as the tree grows, so a phone screen is never mostly empty. On phones the lede sits in the early sky and fades as the trunk rises.
+- It opens on an intro: the practice name ("Robin Hobbs / Occupational Therapy", two lines kept whole and sized to the same width), the practice line "Waterberg District · Adult Physical Rehabilitation & Paediatric Intervention", a single dandelion seed drifting beside the name and a "Scroll ↓" hint. Nothing else shows yet. Over roughly the first screen of scrolling the name glides up and shrinks into the heading position (its resting place is the normal layout; the intro only adds a transform), "Grow, then *fly.*" fades in under it, and the seed drifts down (on phones, down the margin beside the text) onto the ground line as the ground fades in. It all reverses when you scroll back up. Then the growth below begins.
+- Where the seed lands, a seedling breaks through a hand-drawn soil line with grass (the ground fades out at the edges of whatever the camera shows, via the `fadeX` mask). Scroll grows it roots first (Listen & assess), then the trunk takes over from the seedling, then branches and foliage. The foliage is generated in `home.js`: each cluster is a soft outer edge, a shadow side, a mid tone, a light side and a few single leaves (no SVG filters, so it stays light on phones). A "camera" starts close on the roots and pulls back as the tree grows, so a phone screen is never mostly empty. On phones the masthead is centred, the lede is hidden (it is covered further down), the tree has its own zone below the heading text, and "Scroll to grow" waits where the step card will appear and fades out as growth starts.
 - The six therapy steps are captions: a list beside the tree on desktop (the current step sits on a soft card), and on phones a paper caption card under the tree with the step number, title, description and a 6-step progress bar, kept clear of the WhatsApp button.
 - At "Independence" a robin lands, the tree blossoms and dandelion seeds lift off on the wind. They're drawn on one canvas layer from pre-rendered sprites, capped at 14 on mobile and 28 on desktop. Six seeds carry handwritten wins (each word only fades in once it's in open sky: off the canopy, the headline and the caption card, and fully on screen, on a paper-coloured halo) ("write my name", "back to work"…; four on mobile). The wind follows the mouse on desktop and the swipe/scroll speed on phones. At the very end the robin flies off with the seeds.
 - Three seeds float down into later sections (beside each chapter and in the contact section) and sprout, using CSS transform/opacity only.
@@ -70,6 +70,9 @@ The growing tree is the hero (`src/index.html` + `src/assets/js/home.js`):
 - Leaves only rustle once they exist and while the tree is on screen.
 
 ## Spacing
+
+Headings, buttons and nav use Title Case; body text is sentence case. Service names are always capitalised: Occupational Therapy (the practice/profession), Adult Physical Rehabilitation, Neurological Rehabilitation, Paediatric Intervention, Sensory Integration. South African English spelling.
+
 
 One scale, defined in `base.css` (`:root`) and used everywhere. Use these values rather than one-off margins:
 - `--section`: space between major sections (64px on phones up to 112px on desktop)

@@ -42,7 +42,7 @@ p{margin-top:28px;font-size:25px;color:#5E554A;line-height:1.4}
 <div class="copy">
   <div class="mark"><svg viewBox="0 0 40 40">${MARK}</svg><div><b>Robin Hobbs</b><small>Occupational Therapy</small></div></div>
   <h1>Grow, then <em>fly.</em></h1>
-  <p>Occupational therapy for children &amp; adults<br>across the Waterberg, Limpopo</p>
+  <p>Occupational Therapy for children &amp; adults<br>across the Waterberg District, Limpopo</p>
 </div>
 <img class="tree" src="data:image/png;base64,${treePng.toString('base64')}">
 <div class="band"></div>
