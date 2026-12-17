@@ -5,9 +5,11 @@
 //            (including &amp;, curly quotes and {{placeholders}}); the build stops if one is missing.
 // Capitalisation: normal Afrikaans sentence case everywhere, headings, buttons and nav included
 // ("Hoe terapie werk", "Sluit aan by die lys"); only the first word (after ’n, the word after it) is
-// capitalised. Proper names keep capitals (Robin, Waterberg-distrik, Modimolle, WhatsApp, HPCSA, days),
-// and so do the service names (Arbeidsterapie, Volwasse Fisiese Rehabilitasie, Neurologiese
-// Rehabilitasie, Pediatriese Intervensie, Sensoriese Integrasie). The English site uses Title Case.
+// capitalised. Proper names keep capitals (Robin, Waterberg-distrik, Modimolle, WhatsApp, HPCSA, days,
+// the practice name "Robin Hobbs Arbeidsterapie", degree names). Service names are lowercase inside
+// sentences and headings ("Wat is arbeidsterapie?") and capitalised only where they stand alone as a
+// service title or card heading ("Pediatriese Intervensie", "Neurologiese Rehabilitasie").
+// The English site uses Title Case.
 
 export const routes = {
   '/': '/af/',
@@ -24,7 +26,7 @@ export const strings = [
   // ---------- site settings (site.config.js) ----------
   [`Robin Hobbs Occupational Therapy`, `Robin Hobbs Arbeidsterapie`],
   [`Opening early 2027 in the Waterberg`, `Open vroeg in 2027 in die Waterberg`],
-  [`Hi Robin, I found your website and would like to know more about Occupational Therapy.`, `Hallo Robin, ek het jou webwerf gekry en wil graag meer oor Arbeidsterapie weet.`],
+  [`Hi Robin, I found your website and would like to know more about Occupational Therapy.`, `Hallo Robin, ek het jou webwerf gekry en wil graag meer oor arbeidsterapie weet.`],
   [`Monday–Friday, 08:00–17:00`, `Maandag–Vrydag, 08:00–17:00`],
   [`Mon–Fri · 08:00–17:00`, `Ma–Vr · 08:00–17:00`],
   [`English · Afrikaans`, `Engels · Afrikaans`],
@@ -62,7 +64,7 @@ export const strings = [
 
   // ---------- home ----------
   [`Robin Hobbs Occupational Therapy — Waterberg District, Limpopo`, `Robin Hobbs Arbeidsterapie — Waterberg-distrik, Limpopo`],
-  [`Robin Hobbs Occupational Therapy — Waterberg District. Adult Physical Rehabilitation and Paediatric Intervention at rooms in Modimolle (2 Vos Street), with home and school visits across Modimolle, Bela-Bela, Mookgophong and Mokopane.`, `Robin Hobbs Arbeidsterapie — Waterberg-distrik. Volwasse Fisiese Rehabilitasie en Pediatriese Intervensie by spreekkamers in Modimolle (Vos Straat 2), met huis- en skoolbesoeke in Modimolle, Bela-Bela, Mookgophong en Mokopane.`],
+  [`Robin Hobbs Occupational Therapy — Waterberg District. Adult Physical Rehabilitation and Paediatric Intervention at rooms in Modimolle (2 Vos Street), with home and school visits across Modimolle, Bela-Bela, Mookgophong and Mokopane.`, `Robin Hobbs Arbeidsterapie — Waterberg-distrik. Volwasse fisiese rehabilitasie en pediatriese intervensie by spreekkamers in Modimolle (Vos Straat 2), met huis- en skoolbesoeke in Modimolle, Bela-Bela, Mookgophong en Mokopane.`],
   [`write my name|dress myself|make friends|back to work|cook again|home on my own`, `skryf my naam|trek self aan|maak maats|terug werk toe|kook weer|bly self tuis`],
   [`Waterberg District`, `Waterberg-distrik`],
   [`Adult Physical Rehabilitation`, `Volwasse Fisiese Rehabilitasie`],
@@ -86,7 +88,7 @@ export const strings = [
   [`Scroll to grow`, `Rol af om te groei`],
   [`Scroll <span>↓</span>`, `Rol af <span>↓</span>`],
   [`A tree grows from its roots to full bloom; at the end it releases seeds into the wind and a robin flies off with them`, `’n Boom groei van sy wortels tot in volle bloei; aan die einde los dit saadjies in die wind en ’n rooiborsie vlieg saam met hulle weg`],
-  [`What Is Occupational Therapy?`, `Wat is Arbeidsterapie?`],
+  [`What Is Occupational Therapy?`, `Wat is arbeidsterapie?`],
   [`Your “occupations” are simply <span>the things you do every day.</span> OT helps you do them again — or for the first time.`, `Jou “arbeid” is eenvoudig <span>al die dinge wat jy elke dag doen.</span> Arbeidsterapie help jou om dit weer te doen — of vir die eerste keer.`],
   [`The Whole Person`, `Die hele mens`],
   [`OT looks at body, mind, routines and surroundings — not just the injury or the diagnosis.`, `Arbeidsterapie kyk na liggaam, gees, roetines en omgewing — nie net na die besering of die diagnose nie.`],
@@ -98,7 +100,7 @@ export const strings = [
   [`Two Chapters. One Goal: Independence.`, `Twee hoofstukke. Een doel: onafhanklikheid.`],
   [`Children`, `Kinders`],
   [`little hands, big steps`, `klein handjies, groot treë`],
-  [`Areas of Paediatric Intervention`, `Areas van Pediatriese Intervensie`],
+  [`Areas of Paediatric Intervention`, `Areas van pediatriese intervensie`],
   [`Fine Motor &amp; Handwriting`, `Fyn motoriese vaardighede &amp; handskrif`],
   [`Sensory Processing`, `Sensoriese prosessering`],
   [`School Readiness`, `Skoolgereedheid`],
@@ -106,13 +108,13 @@ export const strings = [
   [`Attention &amp; Regulation`, `Aandag &amp; selfregulering`],
   [`Play &amp; Social Skills`, `Spel &amp; sosiale vaardighede`],
   [`Self-Care &amp; Routines`, `Selfversorging &amp; roetines`],
-  [`Paediatric Intervention that feels like play. Robin works alongside parents and teachers, so progress shows up at home and in the classroom.`, `Pediatriese Intervensie wat soos speel voel. Robin werk saam met ouers en onderwysers, sodat vordering by die huis en in die klaskamer wys.`],
-  [`Robin begins training in Sensory Integration in 2027.`, `Robin begin in 2027 met opleiding in Sensoriese Integrasie.`],
+  [`Paediatric Intervention that feels like play. Robin works alongside parents and teachers, so progress shows up at home and in the classroom.`, `Pediatriese intervensie wat soos speel voel. Robin werk saam met ouers en onderwysers, sodat vordering by die huis en in die klaskamer wys.`],
+  [`Robin begins training in Sensory Integration in 2027.`, `Robin begin in 2027 met opleiding in sensoriese integrasie.`],
   [`More About Therapy for Children →`, `Meer oor terapie vir kinders →`],
-  [`Could My Child Benefit from OT? →`, `Kan Arbeidsterapie my kind help? →`],
+  [`Could My Child Benefit from OT? →`, `Kan arbeidsterapie my kind help? →`],
   [`Adults`, `Volwassenes`],
   [`back to everyday life`, `terug na die alledaagse lewe`],
-  [`Areas of Adult Physical Rehabilitation`, `Areas van Volwasse Fisiese Rehabilitasie`],
+  [`Areas of Adult Physical Rehabilitation`, `Areas van volwasse fisiese rehabilitasie`],
   [`Stroke Rehabilitation`, `Rehabilitasie ná ’n beroerte`],
   [`Neurological Rehabilitation`, `Neurologiese Rehabilitasie`],
   [`Hand &amp; Arm Injuries`, `Hand- &amp; armbeserings`],
@@ -121,8 +123,8 @@ export const strings = [
   [`Home Safety &amp; Assistive Devices`, `Veiligheid in die huis &amp; hulpmiddels`],
   [`Return to Work`, `Terug na die werk`],
   [`Carer Guidance`, `Leiding vir versorgers`],
-  [`Adult Physical Rehabilitation and Neurological Rehabilitation for adults and older people — practical, goal-driven therapy that helps you stay safe, capable and independent at home and at work.`, `Volwasse Fisiese Rehabilitasie en Neurologiese Rehabilitasie vir volwassenes en bejaardes — praktiese, doelgerigte terapie wat jou help om veilig, bekwaam en onafhanklik te bly, by die huis en by die werk.`],
-  [`More About Adult Physical Rehabilitation →`, `Meer oor Volwasse Fisiese Rehabilitasie →`],
+  [`Adult Physical Rehabilitation and Neurological Rehabilitation for adults and older people — practical, goal-driven therapy that helps you stay safe, capable and independent at home and at work.`, `Volwasse fisiese rehabilitasie en neurologiese rehabilitasie vir volwassenes en bejaardes — praktiese, doelgerigte terapie wat jou help om veilig, bekwaam en onafhanklik te bly, by die huis en by die werk.`],
+  [`More About Adult Physical Rehabilitation →`, `Meer oor volwasse fisiese rehabilitasie →`],
   [`Robin Hobbs, occupational therapist`, `Robin Hobbs, arbeidsterapeut`],
   [`GROW · PLAY · HEAL · THRIVE · `, `GROEI · SPEEL · HEEL · BLOEI · `],
   [`Hi, I’m Robin.`, `Hallo, ek is Robin.`],
@@ -178,11 +180,11 @@ export const strings = [
 
   // ---------- about ----------
   [`About Robin Hobbs · Occupational Therapist, Waterberg District`, `Oor Robin Hobbs · Arbeidsterapeut, Waterberg-distrik`],
-  [`Robin Hobbs is an HPCSA-registered occupational therapist (OT 0125431) with degrees in Occupational Therapy and Psychology from the University of the Free State.`, `Robin Hobbs is ’n HPCSA-geregistreerde arbeidsterapeut (OT 0125431) met grade in Arbeidsterapie en Sielkunde van die Universiteit van die Vrystaat.`],
+  [`Robin Hobbs is an HPCSA-registered occupational therapist (OT 0125431) with degrees in Occupational Therapy and Psychology from the University of the Free State.`, `Robin Hobbs is ’n HPCSA-geregistreerde arbeidsterapeut (OT 0125431) met grade in arbeidsterapie en sielkunde van die Universiteit van die Vrystaat.`],
   [`Hi, I’m <em>Robin.</em>`, `Hallo, ek is <em>Robin.</em>`],
   [`Occupational therapist for children and adults across the Waterberg District — {{areasSentence}}.`, `Arbeidsterapeut vir kinders en volwassenes regoor die Waterberg-distrik — {{areasSentence}}.`],
   [`therapy should feel human`, `terapie moet menslik voel`],
-  [`I studied Psychology before I studied Occupational Therapy — and I’ve kept both ways of seeing people.`, `Ek het Sielkunde gestudeer voordat ek Arbeidsterapie gestudeer het — en ek kyk steeds op albei maniere na mense.`],
+  [`I studied Psychology before I studied Occupational Therapy — and I’ve kept both ways of seeing people.`, `Ek het sielkunde gestudeer voordat ek arbeidsterapie gestudeer het — en ek kyk steeds op albei maniere na mense.`],
   [`Psychology taught me to listen closely: to how people think and feel, what motivates them, and what quietly gets in the way. Occupational Therapy gave me practical, hands-on ways to turn that understanding into change you can see in everyday life — a child who can finally write their name, or an adult who can make their own cup of tea again.`, `Sielkunde het my geleer om mooi te luister: na hoe mense dink en voel, wat hulle motiveer, en wat stilweg in die pad staan. Arbeidsterapie het my praktiese, hande-op maniere gegee om daardie begrip te omskep in verandering wat jy in die alledaagse lewe kan sien — ’n kind wat uiteindelik sy of haar naam kan skryf, of ’n volwassene wat weer self ’n koppie tee kan maak.`],
   [`I’m bringing that to the Waterberg District so families here don’t have to travel far for therapy. You’ll find my rooms at {{addressLine}}, and I also come to you — at home or at school — across {{areasSentence}}.`, `Dít bring ek na die Waterberg-distrik, sodat gesinne hier nie ver hoef te reis vir terapie nie. My spreekkamers is by {{addressLine}}, en ek kom ook na jou toe — by die huis of by die skool — in {{areasSentence}}.`],
   [`Qualifications &amp; Registration`, `Kwalifikasies &amp; registrasie`],
@@ -191,7 +193,7 @@ export const strings = [
   [`Bachelor of Social Science, Psychology`, `Baccalaureus in Sosiale Wetenskappe, Sielkunde`],
   [`Registered occupational therapist · <span style="white-space:nowrap">{{hpcsa}}</span>`, `Geregistreerde arbeidsterapeut · <span style="white-space:nowrap">{{hpcsa}}</span>`],
   [`Health Professions Council of South Africa`, `Gesondheidsberoeperaad van Suid-Afrika (HPCSA)`],
-  [`Beginning training in Sensory Integration`, `Begin opleiding in Sensoriese Integrasie`],
+  [`Beginning training in Sensory Integration`, `Begin opleiding in sensoriese integrasie`],
   [`Languages`, `Tale`],
   [`English and Afrikaans`, `Engels en Afrikaans`],
   [`How I Work`, `Hoe ek werk`],
@@ -208,7 +210,7 @@ export const strings = [
 
   // ---------- services ----------
   [`Services · Robin Hobbs Occupational Therapy`, `Dienste · Robin Hobbs Arbeidsterapie`],
-  [`Occupational Therapy across the Waterberg District — Paediatric Intervention for children, and Adult Physical Rehabilitation and Neurological Rehabilitation for adults. Rooms in Modimolle (2 Vos Street), with home and school visits across Modimolle, Bela-Bela, Mookgophong and Mokopane.`, `Arbeidsterapie in die Waterberg-distrik — Pediatriese Intervensie vir kinders, en Volwasse Fisiese Rehabilitasie en Neurologiese Rehabilitasie vir volwassenes. Spreekkamers in Modimolle (Vos Straat 2), met huis- en skoolbesoeke in Modimolle, Bela-Bela, Mookgophong en Mokopane.`],
+  [`Occupational Therapy across the Waterberg District — Paediatric Intervention for children, and Adult Physical Rehabilitation and Neurological Rehabilitation for adults. Rooms in Modimolle (2 Vos Street), with home and school visits across Modimolle, Bela-Bela, Mookgophong and Mokopane.`, `Arbeidsterapie in die Waterberg-distrik — pediatriese intervensie vir kinders, en volwasse fisiese rehabilitasie en neurologiese rehabilitasie vir volwassenes. Spreekkamers in Modimolle (Vos Straat 2), met huis- en skoolbesoeke in Modimolle, Bela-Bela, Mookgophong en Mokopane.`],
   [`Two Chapters, <em>One Goal.</em>`, `Twee hoofstukke, <em>een doel.</em>`],
   [`Occupational Therapy helps people do the everyday things that matter to them. Here’s what that looks like for children, and for adults — in plain language.`, `Arbeidsterapie help mense om die alledaagse dinge te doen wat vir hulle saak maak. Só lyk dit vir kinders, en vir volwassenes — in eenvoudige taal.`],
   [`Jump to`, `Spring na`],
@@ -218,11 +220,11 @@ export const strings = [
   [`grow, then fly`, `groei, dan vlieg`],
   [`Paediatric Intervention`, `Pediatriese Intervensie`],
   [`For children, therapy looks a lot like play — because play is how children learn. Robin works with you and your child’s teachers so new skills carry over into home and the classroom.`, `Vir kinders lyk terapie baie soos speel — want deur te speel leer kinders. Robin werk saam met jou en jou kind se onderwysers sodat nuwe vaardighede by die huis en in die klaskamer ook posvat.`],
-  [`Robin begins training in <strong>Sensory Integration</strong> in 2027.`, `Robin begin in 2027 met opleiding in <strong>Sensoriese Integrasie</strong>.`],
-  [`Could My Child Benefit from OT? Signs to Look for, by Age →`, `Kan Arbeidsterapie my kind help? Tekens om na te kyk, volgens ouderdom →`],
+  [`Robin begins training in <strong>Sensory Integration</strong> in 2027.`, `Robin begin in 2027 met opleiding in <strong>sensoriese integrasie</strong>.`],
+  [`Could My Child Benefit from OT? Signs to Look for, by Age →`, `Kan arbeidsterapie my kind help? Tekens om na te kyk, volgens ouderdom →`],
   [`Fine Motor Skills &amp; Handwriting`, `Fyn motoriese vaardighede &amp; handskrif`],
   [`You Might Notice`, `Jy merk dalk op`],
-  [`How OT Helps`, `Hoe Arbeidsterapie help`],
+  [`How OT Helps`, `Hoe arbeidsterapie help`],
   [`For Example`, `Byvoorbeeld`],
   [`Useful When`, `Nuttig wanneer`],
   [`An awkward or very tight pencil grip`, `’n Ongemaklike of baie stywe potloodgreep`],
@@ -287,7 +289,7 @@ export const strings = [
 
   // ---------- FAQ ----------
   [`FAQ · Robin Hobbs Occupational Therapy`, `Vrae · Robin Hobbs Arbeidsterapie`],
-  [`Referrals, fees, rooms in Modimolle, home and school visits, what to bring, cancellations and more — answers to common questions about Occupational Therapy with Robin Hobbs in the Waterberg District.`, `Verwysings, fooie, spreekkamers in Modimolle, huis- en skoolbesoeke, wat om saam te bring, kansellasies en meer — antwoorde op algemene vrae oor Arbeidsterapie by Robin Hobbs in die Waterberg-distrik.`],
+  [`Referrals, fees, rooms in Modimolle, home and school visits, what to bring, cancellations and more — answers to common questions about Occupational Therapy with Robin Hobbs in the Waterberg District.`, `Verwysings, fooie, spreekkamers in Modimolle, huis- en skoolbesoeke, wat om saam te bring, kansellasies en meer — antwoorde op algemene vrae oor arbeidsterapie by Robin Hobbs in die Waterberg-distrik.`],
   [`Questions, <em>Answered.</em>`, `Vrae, <em>beantwoord.</em>`],
   [`The things parents, patients and referring professionals most often ask. Can’t find yours? Send a WhatsApp.`, `Die dinge wat ouers, pasiënte en verwysende professionele persone die meeste vra. Kry jy nie jou vraag nie? Stuur ’n WhatsApp.`],
   [`no question is too small`, `geen vraag is te klein nie`],
@@ -299,7 +301,7 @@ export const strings = [
   [`I’m a doctor, teacher or therapist. How do I refer?`, `Ek is ’n dokter, onderwyser of terapeut. Hoe verwys ek?`],
   [`Send a WhatsApp or call {{phone}} — with the family’s or patient’s permission — and include any relevant reports. With their consent, Robin will keep you updated on goals and progress.`, `Stuur ’n WhatsApp of bel {{phone}} — met die gesin of pasiënt se toestemming — en sluit enige tersaaklike verslae in. Met hul toestemming hou Robin jou op hoogte van doelwitte en vordering.`],
   [`Who do you see?`, `Wie sien jy?`],
-  [`Children, adults and older people. For children it’s Paediatric Intervention: development, play, school and daily routines. For adults it’s Adult Physical Rehabilitation and Neurological Rehabilitation — for example after a stroke, an injury or surgery. See <a href="/services/">Services</a> for more detail.`, `Kinders, volwassenes en bejaardes. Vir kinders is dit Pediatriese Intervensie: ontwikkeling, speel, skool en daaglikse roetines. Vir volwassenes is dit Volwasse Fisiese Rehabilitasie en Neurologiese Rehabilitasie — byvoorbeeld ná ’n beroerte, ’n besering of ’n operasie. Sien <a href="/services/">Dienste</a> vir meer besonderhede.`],
+  [`Children, adults and older people. For children it’s Paediatric Intervention: development, play, school and daily routines. For adults it’s Adult Physical Rehabilitation and Neurological Rehabilitation — for example after a stroke, an injury or surgery. See <a href="/services/">Services</a> for more detail.`, `Kinders, volwassenes en bejaardes. Vir kinders is dit pediatriese intervensie: ontwikkeling, speel, skool en daaglikse roetines. Vir volwassenes is dit volwasse fisiese rehabilitasie en neurologiese rehabilitasie — byvoorbeeld ná ’n beroerte, ’n besering of ’n operasie. Sien <a href="/services/">Dienste</a> vir meer besonderhede.`],
   [`An unhurried assessment. You talk through what’s happening and what you’d like to change, then Robin observes and uses standardised tests where they help. Together you agree on goals and a plan, so you leave knowing what comes next.`, `’n Rustige evaluering. Jy vertel wat aangaan en wat jy graag wil verander, en dan neem Robin waar en gebruik gestandaardiseerde toetse waar dit help. Saam besluit julle op doelwitte en ’n plan, sodat jy weet wat volgende kom.`],
   [`What should I bring or have ready?`, `Wat moet ek saambring of gereed hê?`],
   [`Any referral letters, reports or test results (from doctors, teachers or other therapists)`, `Enige verwysingsbriewe, verslae of toetsuitslae (van dokters, onderwysers of ander terapeute)`],
@@ -334,9 +336,9 @@ export const strings = [
   [`They are used only to contact you about therapy. Please don’t include detailed medical information in the form. Read the <a href="/privacy/">Privacy Notice</a> for how your information is stored and how to have it removed.`, `Dit word slegs gebruik om jou oor terapie te kontak. Moet asseblief nie gedetailleerde mediese inligting in die vorm insluit nie. Lees die <a href="/privacy/">Privaatheidskennisgewing</a> om te sien hoe jou inligting gestoor word en hoe om dit te laat verwyder.`],
 
   // ---------- for parents ----------
-  [`Could My Child Benefit from OT? Signs by Age · Robin Hobbs Occupational Therapy`, `Kan Arbeidsterapie my kind help? Tekens volgens ouderdom · Robin Hobbs Arbeidsterapie`],
+  [`Could My Child Benefit from OT? Signs by Age · Robin Hobbs Occupational Therapy`, `Kan arbeidsterapie my kind help? Tekens volgens ouderdom · Robin Hobbs Arbeidsterapie`],
   [`Signs to look for at 0–3, 3–6 and 6–12 years — grip, coordination, sensory, self-care, attention, handwriting and play — from Robin Hobbs, a paediatric occupational therapist in the Waterberg District.`, `Tekens om voor op die uitkyk te wees op 0–3, 3–6 en 6–12 jaar — greep, koördinasie, sintuie, selfversorging, aandag, handskrif en speel — van Robin Hobbs, ’n pediatriese arbeidsterapeut in die Waterberg-distrik.`],
-  [`Could My Child Benefit from <em>OT?</em>`, `Kan Arbeidsterapie my <em>kind help?</em>`],
+  [`Could My Child Benefit from <em>OT?</em>`, `Kan arbeidsterapie my <em>kind help?</em>`],
   [`A paediatric occupational therapist helps children with the everyday “jobs” of childhood: playing, learning, getting dressed, eating and making friends. For your child, therapy looks a lot like play, and it’s built around what matters to your family.`, `’n Pediatriese arbeidsterapeut help kinders met die alledaagse “take” van die kinderjare: speel, leer, aantrek, eet en maats maak. Vir jou kind lyk terapie baie soos speel, en dit word gebou rondom wat vir jou gesin saak maak.`],
   [`0–3 Years`, `0–3 Jaar`],
   [`3–6 Years`, `3–6 Jaar`],
@@ -386,7 +388,7 @@ export const strings = [
   [`Finds friendships, group games or losing a game harder than other children their age.`, `Vind vriendskappe, groepspeletjies of om ’n spel te verloor moeiliker as ander kinders van dieselfde ouderdom.`],
   [`These lists are a guide, not a diagnosis. If you’re worried about your child’s health or development, please also speak to your doctor or clinic sister.`, `Hierdie lyste is ’n riglyn, nie ’n diagnose nie. As jy bekommerd is oor jou kind se gesondheid of ontwikkeling, praat asseblief ook met jou dokter of kliniekverpleegster.`],
   [`If You’d Like Robin to Have a Look`, `As jy wil hê Robin moet ’n kykie neem`],
-  [`You don’t need a referral. If you’re unsure whether OT is the right place to start, a short WhatsApp is a good first step — Robin will tell you honestly.`, `Jy het nie ’n verwysing nodig nie. As jy onseker is of Arbeidsterapie die regte plek is om te begin, is ’n kort WhatsApp ’n goeie eerste stap — Robin sal jou eerlik sê.`],
+  [`You don’t need a referral. If you’re unsure whether OT is the right place to start, a short WhatsApp is a good first step — Robin will tell you honestly.`, `Jy het nie ’n verwysing nodig nie. As jy onseker is of arbeidsterapie die regte plek is om te begin, is ’n kort WhatsApp ’n goeie eerste stap — Robin sal jou eerlik sê.`],
   [`A First Assessment`, `’n Eerste evaluering`],
   [`An unhurried first session at home or at school. You talk about your child; Robin watches them play and try everyday tasks, and explains what she sees.`, `’n Rustige eerste sessie by die huis of by die skool. Jy vertel van jou kind; Robin kyk hoe hy of sy speel en alledaagse take probeer, en verduidelik wat sy sien.`],
   [`Goals with You and the Teacher`, `Doelwitte saam met jou en die onderwyser`],
@@ -422,7 +424,7 @@ export const strings = [
   [`any short message you choose to add`, `enige kort boodskap wat jy wil byvoeg`],
   [`a record that you gave consent, and when`, `’n rekord dat jy toestemming gegee het, en wanneer`],
   [`Like most websites, our hosting provider automatically records basic technical information (such as your IP address and browser type) to keep the site secure and working. We don’t use advertising or tracking cookies.`, `Soos by die meeste webwerwe, teken ons webgasheer outomaties basiese tegniese inligting aan (soos jou IP-adres en blaaiertipe) om die webwerf veilig en werkend te hou. Ons gebruik nie advertensie- of naspoorkoekies nie.`],
-  [`We use your details only to contact you about Occupational Therapy: {{^LAUNCHED}}to let you know when the practice opens and{{/LAUNCHED}} to answer your enquiry and arrange appointments. We process this information with your consent, and because it’s needed to take the steps you’ve asked for.`, `Ons gebruik jou besonderhede slegs om jou oor Arbeidsterapie te kontak: {{^LAUNCHED}}om jou te laat weet wanneer die praktyk oopmaak, en{{/LAUNCHED}} om jou navraag te beantwoord en afsprake te reël. Ons verwerk hierdie inligting met jou toestemming, en omdat dit nodig is om die stappe te neem waarvoor jy gevra het.`],
+  [`We use your details only to contact you about Occupational Therapy: {{^LAUNCHED}}to let you know when the practice opens and{{/LAUNCHED}} to answer your enquiry and arrange appointments. We process this information with your consent, and because it’s needed to take the steps you’ve asked for.`, `Ons gebruik jou besonderhede slegs om jou oor arbeidsterapie te kontak: {{^LAUNCHED}}om jou te laat weet wanneer die praktyk oopmaak, en{{/LAUNCHED}} om jou navraag te beantwoord en afsprake te reël. Ons verwerk hierdie inligting met jou toestemming, en omdat dit nodig is om die stappe te neem waarvoor jy gevra het.`],
   [`We will never sell your information or use it for unrelated marketing.`, `Ons sal nooit jou inligting verkoop of dit vir onverwante bemarking gebruik nie.`],
   [`Information about your health or your child’s health is <strong>special personal information</strong> under POPIA. Please <strong>don’t include detailed medical information</strong> in the website form. Robin will talk through what’s needed with you directly.`, `Inligting oor jou gesondheid of jou kind se gesondheid is <strong>spesiale persoonlike inligting</strong> kragtens POPIA. Moet asseblief <strong>nie gedetailleerde mediese inligting</strong> in die webwerfvorm insluit nie. Robin sal direk met jou bespreek wat nodig is.`],
   [`Clinical information shared during therapy is not collected through this website. It is kept confidential and stored separately, in line with HPCSA rules on patient records.`, `Kliniese inligting wat tydens terapie gedeel word, word nie deur hierdie webwerf ingesamel nie. Dit word vertroulik gehou en afsonderlik gestoor, in ooreenstemming met die HPCSA se reëls oor pasiëntrekords.`],

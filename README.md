@@ -91,7 +91,7 @@ The growing tree is the hero (`src/index.html` + `src/assets/js/home.js`):
 
 ## Spacing
 
-English headings, buttons and nav use Title Case; body text is sentence case. The Afrikaans pages use normal Afrikaans sentence case throughout ("Hoe terapie werk"), keeping capitals for proper names and service names. Service names are always capitalised: Occupational Therapy (the practice/profession), Adult Physical Rehabilitation, Neurological Rehabilitation, Paediatric Intervention, Sensory Integration. South African English spelling.
+English headings, buttons and nav use Title Case; body text is sentence case. The Afrikaans pages use normal Afrikaans sentence case throughout ("Hoe terapie werk"), keeping capitals for proper names; service names are lowercase inside sentences and headings ("Wat is arbeidsterapie?") and capitalised only as standalone service titles or card headings. Service names are always capitalised: Occupational Therapy (the practice/profession), Adult Physical Rehabilitation, Neurological Rehabilitation, Paediatric Intervention, Sensory Integration. South African English spelling.
 
 
 One scale, defined in `base.css` (`:root`) and used everywhere. Use these values rather than one-off margins:
