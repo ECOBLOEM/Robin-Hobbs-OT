@@ -75,22 +75,38 @@ nav.top[data-open] .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
   .mark small{letter-spacing:.1em}
 }
 .navlinks .menu-cta{display:none}
-/* EN | AF: in the header on desktop, inside the menu on phones, and in the footer */
-.lang{display:flex;align-items:center;gap:.15rem;font-size:.78rem;letter-spacing:.12em;font-weight:600}
-.lang a{display:inline-grid;place-items:center;min-width:2.1rem;min-height:2.1rem;padding:0 .2rem;border-radius:8px;text-decoration:none;color:var(--ink-soft)}
-.lang a:hover{color:var(--terra-ink)}
-.lang a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:2px;text-underline-offset:5px}
-.lang .sep{color:color-mix(in srgb,var(--ink) 30%,transparent)}
-.navlinks .menu-lang{display:none}
-@media(max-width:860px){
-  .navend .lang{display:none}
-  .navlinks .menu-lang{display:block;margin-top:.6rem;padding-top:.8rem;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-  .navlinks .menu-lang .lang{font-family:var(--body);font-size:.9rem}
-  .navlinks .menu-lang .lang a{display:inline-grid;min-width:44px;min-height:44px;padding:0}
+/* language switch: a globe + a two-part pill, the page's language filled in terracotta, the other outlined.
+   In the header bar at every width (phones too, outside the menu) and in the footer.
+   A remembered choice (localStorage, set in head.html) is shown filled instead — still no redirect. */
+.lang{display:inline-flex;align-items:center;font-size:.84rem;font-weight:600;letter-spacing:.02em;line-height:1;flex-shrink:0}
+.lang .globe{width:18px;height:18px;margin-right:.4rem;fill:none;stroke:var(--terra-ink);stroke-width:1.6;flex-shrink:0}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .9rem;border:1.5px solid var(--terra);color:var(--terra-ink);background:transparent;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
+.lang a:first-of-type{border-radius:999px 0 0 999px}
+.lang a:last-of-type{border-radius:0 999px 999px 0;margin-left:-1.5px}
+.lang a:hover{background:color-mix(in srgb,var(--terra) 12%,transparent)}
+.lang a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;position:relative;z-index:1}
+.lang a[aria-current],
+html[data-lang-pref="en"] .lang a[hreflang="en"],
+html[data-lang-pref="af"] .lang a[hreflang="af"]{background:var(--terra-ink);border-color:var(--terra-ink);color:var(--paper)}
+html[data-lang-pref="en"] .lang a[hreflang="af"],
+html[data-lang-pref="af"] .lang a[hreflang="en"]{background:transparent;border-color:var(--terra);color:var(--terra-ink)}
+.lang .l-short{display:none}
+/* the header shortens to EN | AF wherever the full words would crowd the nav */
+@media(max-width:1240px){
+  nav.top .lang .l-full{display:none}
+  nav.top .lang .l-short{display:inline}
+  nav.top .lang a{padding:0 .7rem}
 }
-.site-foot .lang a{color:color-mix(in srgb,var(--paper) 70%,transparent);min-height:auto}
-.site-foot .lang a[aria-current]{color:var(--paper)}
-.site-foot .lang .sep{color:color-mix(in srgb,var(--paper) 35%,transparent)}
+@media(max-width:1060px) and (min-width:861px){.navlinks{gap:1.3rem;font-size:.9rem}}
+.site-foot .lang .globe{stroke:color-mix(in srgb,var(--paper) 75%,transparent)}
+.site-foot .lang a{border-color:color-mix(in srgb,var(--paper) 45%,transparent);color:var(--paper)}
+.site-foot .lang a:hover{background:color-mix(in srgb,var(--paper) 10%,transparent)}
+.site-foot .lang a:focus-visible{outline-color:var(--paper)}
+.site-foot .lang a[aria-current],
+html[data-lang-pref="en"] .site-foot .lang a[hreflang="en"],
+html[data-lang-pref="af"] .site-foot .lang a[hreflang="af"]{background:var(--terra-ink);border-color:var(--terra-ink);color:var(--paper)}
+html[data-lang-pref="en"] .site-foot .lang a[hreflang="af"],
+html[data-lang-pref="af"] .site-foot .lang a[hreflang="en"]{background:transparent;border-color:color-mix(in srgb,var(--paper) 45%,transparent);color:var(--paper)}
 @media(max-width:520px){
   nav.top .wrap{gap:.5rem}
   .mark{gap:.5rem}.mark svg{width:32px;height:32px}
@@ -99,11 +115,23 @@ nav.top[data-open] .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
   nav.top .pill{padding:.5rem .8rem;font-size:.82rem;min-height:40px}
   .menu-btn{width:40px;height:40px}
 }
-@media(max-width:374px){
+/* phones: the language switch takes the CTA's place in the bar; "Join the List" moves into the menu
+   (the page itself leads to it too) */
+@media(max-width:519px){
   nav.top .navend .pill{display:none}
   .navlinks .menu-cta{display:block}
   .navlinks .menu-cta a{color:var(--terra-ink)}
 }
+@media(max-width:374px){
+  nav.top .wrap{gap:.35rem}
+  .mark{gap:.4rem}.mark svg{width:28px;height:28px}
+  .mark small{font-size:.54rem;letter-spacing:.03em}
+  .navend{gap:.45rem}
+  .lang .globe{width:16px;height:16px;margin-right:.25rem}
+  nav.top .lang a{padding:0 .5rem}
+}
+/* 320px: the wordmark alone (no room for the logo beside the switch and the menu button) */
+@media(max-width:359px){nav.top .mark svg{display:none}}
 
 /* ---------- buttons ---------- */
 .pill{white-space:nowrap;display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--paper);padding:.7rem 1.2rem;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem;transition:transform .2s,background .2s;border:0;cursor:pointer;font-family:inherit;min-height:44px}

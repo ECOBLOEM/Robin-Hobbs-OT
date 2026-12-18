@@ -32,7 +32,7 @@ section{position:relative}
 
 /* ---------- HERO: "Grow, then fly" (the tree) ---------- */
 body:has(.ribbon){--ribbon-h:38px}
-.hero{height:660vh;position:relative} /* the first ~100vh of scroll is the intro: the name glides into place, the seed lands */
+.hero{height:660vh;position:relative;overflow-x:clip} /* the first ~100vh of scroll is the intro: the name glides into place, the seed lands; clip: its sway may pass the screen edge by a pixel */
 /* the stage fills the screen under the nav; the ribbon has scrolled away by the time the tree appears,
    and at the very top only the intro shows, so its bottom edge (and the hint) sits a ribbon-height higher */
 .hero .stage{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:2.5rem}
@@ -50,6 +50,12 @@ body:has(.ribbon){--ribbon-h:38px}
 .intro-hint{position:absolute;left:0;right:0;bottom:calc(var(--ribbon-h,0px) + clamp(1rem,4svh,2.2rem));text-align:center;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);pointer-events:none}
 .intro-hint span{display:inline-block;margin-left:.3rem;color:var(--terra);animation:nudge 1.6s ease-in-out infinite}
 .drift-seed{position:absolute;left:0;top:0;width:44px;height:48px;overflow:visible;transform-origin:22px 45px;pointer-events:none;z-index:3;opacity:0}
+/* "Lees dit in Afrikaans →" under the practice line on the intro screen only; placed and faded by home.js,
+   so it never takes up room in the settled heading (and stays hidden without JS or with reduced motion) */
+.lang-nudge{position:absolute;left:0;top:0;margin:0;font-size:.92rem;font-weight:500;opacity:0;visibility:hidden;white-space:nowrap}
+.lang-nudge a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--terra-ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--terra) 45%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
+.lang-nudge a:hover{text-decoration-color:var(--terra)}
+.lang-nudge a span{display:inline-block} /* the arrow sits outside the underline */
 html:not(.js) .intro-hint{display:none}
 /* until home.js has placed the intro, keep the stage hidden (it shows anyway after 1.2s if the script fails) */
 .js .hero .stage{animation:heroShow 0s 1.2s both}

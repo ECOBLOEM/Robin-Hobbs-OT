@@ -323,7 +323,7 @@ function stillSeeds() {
 
 /* ===== intro: the name opens large and centred, then glides into the heading position =====
    Its resting place is the normal layout; the intro only adds a transform (translate + scale) on top. */
-const introHint = hero.querySelector('.intro-hint'), dseed = hero.querySelector('.drift-seed');
+const introHint = hero.querySelector('.intro-hint'), dseed = hero.querySelector('.drift-seed'), nudge = hero.querySelector('.lang-nudge');
 let intro = null; // measured layout: where the name and practice line rest, and where they start
 function measureIntro() {
   const ribbon = document.querySelector('.ribbon'); // at the very top the ribbon pushes the stage's bottom edge off screen
@@ -332,7 +332,8 @@ function measureIntro() {
   const n = box(nameEl), p = box(practiceEl);
   const kN = Math.min(narrow.matches ? 1.75 : 2.05, W * (narrow.matches ? .74 : .66) / n.w, H * .5 / n.h);
   const kP = narrow.matches ? 1 : Math.min(1.3, kN * .7);
-  const gap = narrow.matches ? 14 : 28, total = n.h * kN + gap + p.h * kP;
+  const nd = {w: nudge.offsetWidth, h: nudge.offsetHeight}, nGap = narrow.matches ? 4 : 10; // the language nudge goes under the practice line
+  const gap = narrow.matches ? 14 : 28, total = n.h * kN + gap + p.h * kP + nGap + nd.h;
   const top = Math.max(8, (H - total) / 2 - H * .04);
   // phones: everything is centred; desktop: one left edge for both, the group centred on the stage
   const left = (W - Math.max(n.w * kN, p.w * kP)) / 2;
@@ -340,6 +341,7 @@ function measureIntro() {
   // the seed hangs beside "Robin Hobbs": on phones in the margin to its right (the stage has a 16px gutter each side)
   const end = nx + n.w * kN, margin = Math.min((end + W + 16) / 2, W + 16 - 28);
   intro = {n, p, kN, kP, from: {n: {x: nx, y: top}, p: {x: px, y: top + n.h * kN + gap}},
+    nudge: {x: narrow.matches ? (W - nd.w) / 2 : px, y: top + n.h * kN + gap + p.h * kP + nGap},
     seedAt: narrow.matches ? {x: margin, y: top + n.h * kN * .5} : {x: end + 46, y: top + n.h * kN * .38}};
 }
 function placeIntro(t) {
@@ -350,6 +352,9 @@ function placeIntro(t) {
   const tg = clamp((t - .5) / .35);
   tagline.style.opacity = tg.toFixed(2); tagline.style.transform = tg < 1 ? `translateY(${((1 - tg) * 10).toFixed(1)}px)` : '';
   introHint.style.opacity = (1 - clamp(t / .15)).toFixed(2);
+  const nv = 1 - clamp(t / .2); // gone (and out of the tab order) as soon as the name starts to move
+  nudge.style.opacity = nv.toFixed(2); nudge.style.visibility = nv > 0 ? 'visible' : 'hidden';
+  nudge.style.transform = `translate(${intro.nudge.x.toFixed(1)}px,${(intro.nudge.y - t * 40).toFixed(1)}px)`;
 }
 
 /* the seed: drifts beside the name, then (scroll-driven) down onto the ground line, where it sprouts */

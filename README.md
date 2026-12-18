@@ -21,7 +21,9 @@ Save, commit, push → Netlify rebuilds automatically.
 
 ## Afrikaans (/af/)
 
-English is the main site at the normal URLs; the Afrikaans version lives under `/af/`. Nobody is redirected by browser language: everyone lands on English and can switch with **EN | AF** (header on desktop, inside the menu on phones, and in the footer), which always goes to the same page in the other language.
+English is the main site at the normal URLs; the Afrikaans version lives under `/af/`. Nobody is redirected by browser language: everyone lands on English and can switch with the **English | Afrikaans** pill (in the header bar on every page and every width, shortened to EN | AF where space is tight, and in the footer), which always goes to the same page in the other language. The home intro screen also has a small "Lees dit in Afrikaans →" / "Read in English →" link that fades away as you scroll.
+
+A visitor's choice is remembered in their browser (`localStorage`, key `lang`): on their next visit the switch shows that language filled in, one tap away. It never redirects, and new visitors always get English.
 
 | English | Afrikaans |
 |---|---|

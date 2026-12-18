@@ -34,14 +34,15 @@
 .cond .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;margin-top:1rem}
 .cond h4{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--terra-ink);margin-bottom:.4rem}
 .svc.dark .cond h4{color:#F0B957}
+.cond h3,.cond p,.cond li{overflow-wrap:break-word;hyphens:auto} /* long Afrikaans compounds ("Ontwikkelingsagterstand") break instead of widening the page */
 .cond p,.cond li{font-size:1rem;color:var(--ink-soft)}
 .svc.dark .cond p,.svc.dark .cond li{color:color-mix(in srgb,var(--paper) 84%,transparent)}
 .cond ul{padding-left:1.1rem;display:grid;gap:.2rem}
 @media(max-width:860px){
-  .svc .wrap{grid-template-columns:1fr}
+  .svc .wrap{grid-template-columns:minmax(0,1fr)}
   .svc .side{position:static}
   .svc.dark{border-radius:28px;margin-inline:0}
-  .cond .pair{grid-template-columns:1fr;gap:var(--sp-3);margin-top:var(--sp-3)}
+  .cond .pair{grid-template-columns:minmax(0,1fr);gap:var(--sp-3);margin-top:var(--sp-3)}
   .cond h4{margin-bottom:var(--sp-1)}
   .cond ul{gap:var(--sp-1)}
   .svc .flag{margin-top:var(--sp-3)}
