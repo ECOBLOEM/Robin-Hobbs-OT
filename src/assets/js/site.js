@@ -9,7 +9,7 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && nav.hasAttribute('data-open')) { set(false); btn.focus(); } });
   }
 
-  // remember a language choice for the next visit (shown in the switch via head.html; never redirects)
+  // remember a language choice for the next visit (head.html reads it: a nudge on pages in the other language; never redirects)
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-lang]');
     if (a) try { localStorage.setItem('lang', a.hreflang); } catch (err) {}

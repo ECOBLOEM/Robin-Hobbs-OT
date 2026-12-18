@@ -77,7 +77,7 @@ nav.top[data-open] .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
 .navlinks .menu-cta{display:none}
 /* language switch: a globe + a two-part pill, the page's language filled in terracotta, the other outlined.
    In the header bar at every width (phones too, outside the menu) and in the footer.
-   A remembered choice (localStorage, set in head.html) is shown filled instead — still no redirect. */
+   It always shows the page's own language; a remembered other choice gets the nudge below instead. */
 .lang{display:inline-flex;align-items:center;font-size:.84rem;font-weight:600;letter-spacing:.02em;line-height:1;flex-shrink:0}
 .lang .globe{width:18px;height:18px;margin-right:.4rem;fill:none;stroke:var(--terra-ink);stroke-width:1.6;flex-shrink:0}
 .lang a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .9rem;border:1.5px solid var(--terra);color:var(--terra-ink);background:transparent;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
@@ -85,11 +85,7 @@ nav.top[data-open] .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
 .lang a:last-of-type{border-radius:0 999px 999px 0;margin-left:-1.5px}
 .lang a:hover{background:color-mix(in srgb,var(--terra) 12%,transparent)}
 .lang a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;position:relative;z-index:1}
-.lang a[aria-current],
-html[data-lang-pref="en"] .lang a[hreflang="en"],
-html[data-lang-pref="af"] .lang a[hreflang="af"]{background:var(--terra-ink);border-color:var(--terra-ink);color:var(--paper)}
-html[data-lang-pref="en"] .lang a[hreflang="af"],
-html[data-lang-pref="af"] .lang a[hreflang="en"]{background:transparent;border-color:var(--terra);color:var(--terra-ink)}
+.lang a[aria-current]{background:var(--terra-ink);border-color:var(--terra-ink);color:var(--paper)}
 .lang .l-short{display:none}
 /* the header shortens to EN | AF wherever the full words would crowd the nav */
 @media(max-width:1240px){
@@ -102,11 +98,16 @@ html[data-lang-pref="af"] .lang a[hreflang="en"]{background:transparent;border-c
 .site-foot .lang a{border-color:color-mix(in srgb,var(--paper) 45%,transparent);color:var(--paper)}
 .site-foot .lang a:hover{background:color-mix(in srgb,var(--paper) 10%,transparent)}
 .site-foot .lang a:focus-visible{outline-color:var(--paper)}
-.site-foot .lang a[aria-current],
-html[data-lang-pref="en"] .site-foot .lang a[hreflang="en"],
-html[data-lang-pref="af"] .site-foot .lang a[hreflang="af"]{background:var(--terra-ink);border-color:var(--terra-ink);color:var(--paper)}
-html[data-lang-pref="en"] .site-foot .lang a[hreflang="af"],
-html[data-lang-pref="af"] .site-foot .lang a[hreflang="en"]{background:transparent;border-color:color-mix(in srgb,var(--paper) 45%,transparent);color:var(--paper)}
+.site-foot .lang a[aria-current]{background:var(--terra-ink);border-color:var(--terra-ink);color:var(--paper)}
+/* a returning visitor whose saved language is the other one: a small link under the nav (not on home,
+   where the intro already carries it) */
+.pref-nudge{display:none;font-size:.88rem;font-weight:500}
+html[data-lang-pref="af"]:lang(en) .pref-nudge,html[data-lang-pref="en"]:lang(af) .pref-nudge{display:block}
+body.home .pref-nudge{display:none!important}
+.pref-nudge .wrap{display:flex;justify-content:flex-end}
+.pref-nudge a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--terra-ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--terra) 45%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
+.pref-nudge a:hover{text-decoration-color:var(--terra)}
+.pref-nudge a span{display:inline-block}
 @media(max-width:520px){
   nav.top .wrap{gap:.5rem}
   .mark{gap:.5rem}.mark svg{width:32px;height:32px}
