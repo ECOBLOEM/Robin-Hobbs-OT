@@ -387,7 +387,7 @@ export const strings = [
   [`Finds it hard to start a task, follow instructions, or calm down after being upset.`, `Sukkel om ’n taak te begin, opdragte te volg, of te kalmeer ná hy of sy ontsteld was.`],
   [`Finds friendships, group games or losing a game harder than other children their age.`, `Vind vriendskappe, groepspeletjies of om ’n spel te verloor moeiliker as ander kinders van dieselfde ouderdom.`],
   [`These lists are a guide, not a diagnosis. If you’re worried about your child’s health or development, please also speak to your doctor or clinic sister.`, `Hierdie lyste is ’n riglyn, nie ’n diagnose nie. As jy bekommerd is oor jou kind se gesondheid of ontwikkeling, praat asseblief ook met jou dokter of kliniekverpleegster.`],
-  [`If You’d Like Robin to Have a Look`, `As jy wil hê Robin moet ’n kykie neem`],
+  [`If You’d Like Robin to Have a Look`, `As jy wil hê Robin moet loer`],
   [`You don’t need a referral. If you’re unsure whether OT is the right place to start, a short WhatsApp is a good first step — Robin will tell you honestly.`, `Jy het nie ’n verwysing nodig nie. As jy onseker is of arbeidsterapie die regte plek is om te begin, is ’n kort WhatsApp ’n goeie eerste stap — Robin sal jou eerlik sê.`],
   [`A First Assessment`, `’n Eerste evaluering`],
   [`An unhurried first session at home or at school. You talk about your child; Robin watches them play and try everyday tasks, and explains what she sees.`, `’n Rustige eerste sessie by die huis of by die skool. Jy vertel van jou kind; Robin kyk hoe hy of sy speel en alledaagse take probeer, en verduidelik wat sy sien.`],
